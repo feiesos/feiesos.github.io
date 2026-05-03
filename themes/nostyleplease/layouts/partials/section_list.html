@@ -1,0 +1,21 @@
+{{- $sections := site.Sections -}}
+{{- $limit_exceeded := false -}}
+
+{{- if and .limit (gt (len $sections) .limit) -}}
+    {{- $limit_exceeded = true -}}
+    {{- $sections = first .limit $sections -}}
+{{- end -}}
+
+{{- if gt (len $sections) 0 }}
+<ul>
+  {{- range $sections }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span>({{ len .Pages }} 篇)</span>
+  </li>
+  {{- end }}
+  {{- if and .show_more $limit_exceeded }}
+    <li><a href="{{ .show_more_url | relURL }}">{{ .show_more_text | default "Show more sections..." }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

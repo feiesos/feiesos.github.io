@@ -2,17 +2,17 @@
 title = "all posts"
 
   [entries.post_list]
+  section = "posts"
   limit = 5
   show_more = true
   show_more_text = "See archive..."
   show_more_url = "posts"
 
-# [[entries]]
-# title = "posts by category"
+[[entries]]
+title = "all sections"
 
-#   [entries.post_list]
-#   section = "posts"
-#   limit = 4
-#   show_more = true
-#   show_more_text = "See more posts..."
-#   show_more_url = "posts"
+  [entries.section_list]
+  limit = 4
+  show_more = true
+  show_more_text = "See more sections..."
+  show_more_url = "/sections"
