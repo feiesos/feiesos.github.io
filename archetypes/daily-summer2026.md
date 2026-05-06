@@ -11,35 +11,35 @@ tags: ["Daily", "Java", "Algorithm", "Development"]
 categories: ["learning"]
 ---
 
-# 🚀 学习打卡
+# 学习打卡
 
 ---
 
-## 🧩 ALGORITHM
+## ALGORITHM
 **Current Focus**: {{ if lt (cast.ToInt $dayNum) 15 }}Arrays/Lists{{ else }}DP/Graphs{{ end }}
-### 🆕 NEW
+### NEW
 - [ ] [No. Title - Platform]
     - Details
 
-### 🔄 REVIEW
+### REVIEW
 - [ ] [No. Title - Platform]
     - Details
 
 ---
 
-## ☕ JAVA & CS BASICS
+## JAVA & CS BASICS
 - [ ] [Concept]
     - Details
 
 ---
 
-## 🛠️ DEVELOPMENT
+## DEVELOPMENT
 - [ ] [Job]
     - Details
 
 ---
 
-## 📝 SUMMARY
+## SUMMARY
 - **Stats**: Algorithm [0/0] | Dev [0]h | CS [0]h
 - **Notes**: 
 ---
