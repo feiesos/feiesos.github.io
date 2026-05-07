@@ -22,7 +22,7 @@ categories: ["learning"]
 - [x] [2106. 摘水果 - Leetcode]*
 
 ### REVIEW
-- [ ] [1652. 拆炸弹 - Leetcode]
+- [x] [1652. 拆炸弹 - Leetcode]
 
 ---
 
@@ -39,6 +39,6 @@ categories: ["learning"]
 ---
 
 ## SUMMARY
-- **Stats**: Algorithm [4/5] | Dev [0]h | CS [0]h
+- **Stats**: Algorithm [5/5] | Dev [0]h | CS [0]h
 - **Notes**: 
 ---
