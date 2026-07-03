@@ -27,7 +27,7 @@ categories: ["learning"]
 
 ---
 
-## JAVA & CS BASICS
+## JAVA & Embedded Linux & CS BASICS
 - [ ] [Concept]
     - Details
 
