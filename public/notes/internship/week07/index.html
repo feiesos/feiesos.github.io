@@ -90,7 +90,7 @@ http {      # http块
 <p>反向代理（Reverse Proxy）方式是指以代理服务器来接受internet上的连接请求，然后将请求转发给内部网路上的服务器，并将从服务器上得到的结果返回给internet上请求连接的客户端，此时代理服务器对外就表现为一个反向代理服务器。</p>
 <h2 id="nginx常用命令">Nginx常用命令</h2>
 <p>常用到的命令如下：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nginx -s stop       快速关闭Nginx，可能不保存相关信息，并迅速终止Web服务
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nginx -s stop       快速关闭Nginx，可能不保存相关信息，并迅速终止Web服务
 </span></span><span style="display:flex;"><span>nginx -s quit       平稳关闭Nginx，保存相关信息，有安排的结束Web服务
 </span></span><span style="display:flex;"><span>nginx -s reload     因改变了Nginx相关配置，需要从新加载配置而重载
 </span></span><span style="display:flex;"><span>nginx -s reopen     重新打开日志文件
@@ -102,7 +102,7 @@ http {      # http块
 <h3 id="nginx配置文件结构">Nginx配置文件结构</h3>
 <p>Nginx的命令很少，只负责启停服务器等简单功能，Nginx的逻辑主要通过配置体现。</p>
 <p>Nginx配置的基本结构：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">...</span>         <span style="color:#75715e"># 全局块
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">...</span>         <span style="color:#75715e"># 全局块
 </span></span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#e6db74">events</span> {    <span style="color:#75715e"># events块
 </span></span></span><span style="display:flex;"><span>    <span style="color:#f92672">...</span>

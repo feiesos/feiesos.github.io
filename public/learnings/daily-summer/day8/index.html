@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-us"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta name="description" content="学习打卡
+
+ALGORITHM
+Current Focus: Arrays/Lists
+NEW
+
+ [No. Title - Platform]
+
+Details
+
+
+
+REVIEW
+
+ [No. Title - Platform]
+
+Details
+
+
+
+
+JAVA &amp; Embedded Linux &amp; CS BASICS
+C语言程序编译过程
+
+预处理
+通过使用gcc -E test.c -o test.i命令预处理test.c文件，发现：
+
+
+头文件内容被直接加入
+注释被去掉了
+使用宏定义的语句被直接替换
+条件编译语句消失，其内语句被执行（如果符合编译条件）
+
+
+编译
+gcc -S test.i -o test.s将产生汇编文件test.s(.asm)
+编译阶段的任务是将预处理后的C源代码，经过一系列分析、优化，最终翻译成等价的汇编代码，简单来说就是：
+
+
+期间进行词法、语法和语义分析
+可能优化代码
+把预处理后的代码编译成汇编
+
+
+汇编
+gcc -c test.s -o test.o命令将test.c汇编代码逐条翻译成二进制机器指令，并生成可重定位目标文件test.o(.obj)
+链接
+链接分为静态链接和动态链接，
+静态链接直接了当，把库文件和test.o直接拼在一起，生成文件体积较大，但具有独立性；
+动态链接只记录需要哪些共享库，运行时再由系统加载，生成文件体积小
+gcc test.o -o test命令将test.o文件与库文件链接后生成的test可直接执行
+gcc默认不采用静态链接，可以加-static参数使用静态链接
+
+
+DEVELOPMENT
+
+ [Job]
+
+Details
+
+
+
+
+SUMMARY
+
+Stats: Algorithm [0/0] | Dev [0]h | CS [0]h
+Notes:
+
+">  
+
+  <title>
+    
+      Day 8
+    
+  </title>
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/" />
+  
+  
+  
+  <link rel="stylesheet" href="/css/main.25b34565adbf7f56253102ef2847dce1e12e6c60712bc4927a5e77f7b4e1f6eebf1c9c4e89e51fbc02a1dbbec09fe2d49eeedb79dc8b1a9830b8f9dd7fa8868b.css" integrity="sha512-JbNFZa2/f1YlMQLvKEfc4eEubGBxK8SSel5397Th9u6/HJxOieUfvAKh277An&#43;LUnu7bedyLGpgwuPndf6iGiw==" />
+  
+</head>
+<body a="auto">
+        <main class="page-content" aria-label="Content">
+            <div class="w">
+<a href="/">..</a>
+
+
+<article>
+    <p class="post-meta">
+        <time datetime="2026-05-22 12:57:36 &#43;0800 CST">
+            2026-05-22
+        </time>
+    </p>
+
+    <h1>Day 8</h1>
+
+    
+
+    <h1 id="学习打卡">学习打卡</h1>
+<hr>
+<h2 id="algorithm">ALGORITHM</h2>
+<p><strong>Current Focus</strong>: Arrays/Lists</p>
+<h3 id="new">NEW</h3>
+<ul>
+<li><input disabled="" type="checkbox"> [No. Title - Platform]
+<ul>
+<li>Details</li>
+</ul>
+</li>
+</ul>
+<h3 id="review">REVIEW</h3>
+<ul>
+<li><input disabled="" type="checkbox"> [No. Title - Platform]
+<ul>
+<li>Details</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="java--embedded-linux--cs-basics">JAVA &amp; Embedded Linux &amp; CS BASICS</h2>
+<h3 id="c语言程序编译过程">C语言程序编译过程</h3>
+<ol>
+<li>预处理
+通过使用<code>gcc -E test.c -o test.i</code>命令预处理test.c文件，发现：</li>
+</ol>
+<ul>
+<li>头文件内容被直接加入</li>
+<li>注释被去掉了</li>
+<li>使用宏定义的语句被直接替换</li>
+<li>条件编译语句消失，其内语句被执行（如果符合编译条件）</li>
+</ul>
+<ol start="2">
+<li>编译
+<code>gcc -S test.i -o test.s</code>将产生汇编文件test.s(.asm)<br>
+编译阶段的任务是<strong>将预处理后的C源代码，经过一系列分析、优化，最终翻译成等价的汇编代码</strong>，简单来说就是：</li>
+</ol>
+<ul>
+<li>期间进行词法、语法和语义分析</li>
+<li>可能优化代码</li>
+<li>把预处理后的代码编译成汇编</li>
+</ul>
+<ol start="3">
+<li>汇编
+<code>gcc -c test.s -o test.o</code>命令将test.c汇编代码逐条翻译成二进制机器指令，并生成可重定位目标文件test.o(.obj)</li>
+<li>链接
+链接分为<strong>静态链接</strong>和<strong>动态链接</strong>，<br>
+静态链接直接了当，把库文件和test.o直接拼在一起，生成文件体积较大，但具有独立性；<br>
+动态链接只记录需要哪些共享库，运行时再由系统加载，生成文件体积小<br>
+<code>gcc test.o -o test</code>命令将test.o文件与库文件链接后生成的test可直接执行<br>
+gcc默认不采用静态链接，可以加<code>-static</code>参数使用静态链接</li>
+</ol>
+<hr>
+<h2 id="development">DEVELOPMENT</h2>
+<ul>
+<li><input disabled="" type="checkbox"> [Job]
+<ul>
+<li>Details</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="summary">SUMMARY</h2>
+<ul>
+<li><strong>Stats</strong>: Algorithm [0/0] | Dev [0]h | CS [0]h</li>
+<li><strong>Notes</strong>:</li>
+</ul>
+<hr>
+
+</article>
+
+                
+    
+    
+        
+        <footer class="site-footer">
+            <p>&copy; 2026 Feiesos&#39; blog</p>
+        </footer>
+    
+
+
+            </div>
+        </main>
+    </body>
+</html>

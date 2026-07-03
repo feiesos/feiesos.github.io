@@ -308,13 +308,13 @@ Java编码规范
 <li>条件表达式必须用括号包裹（如if (a &gt; b)，不if a &gt; b）</li>
 <li>多分支条件优先使用if-else if而非多个独立if（避免重复判断）</li>
 <li>复杂条件提取为布尔变量，如：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">boolean</span> isOverdue <span style="color:#f92672">=</span> endTime <span style="color:#f92672">&lt;</span> System.<span style="color:#a6e22e">currentTimeMillis</span>();
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">boolean</span> isOverdue <span style="color:#f92672">=</span> endTime <span style="color:#f92672">&lt;</span> System.<span style="color:#a6e22e">currentTimeMillis</span>();
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (isOverdue) {
 </span></span><span style="display:flex;"><span>    ...
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div></li>
 <li>不在if后省略大括号（即使单行代码），如：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#75715e">// 错误</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#75715e">// 错误</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (flag) doSomething();
 </span></span><span style="display:flex;"><span><span style="color:#75715e">// 正确</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> (flag) {
@@ -337,7 +337,7 @@ Java编码规范
 <ul>
 <li>避免死循环，循环条件需有明确退出机制</li>
 <li>不在循环内定义新对象，如：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">for</span> (...) {
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-java" data-lang="java"><span style="display:flex;"><span><span style="color:#66d9ef">for</span> (...) {
 </span></span><span style="display:flex;"><span>    String s <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> String();
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div>应改为循环外定义</li>
@@ -524,13 +524,13 @@ Java编码规范
 <h3 id="提交信息格式">提交信息格式</h3>
 <p>每次提交需包含<strong>类型（type）、范围（scope，可选）、描述（subject）</strong>，并可附加<strong>详细说明（body，可选）<strong>和</strong>关闭的issue（footer，可选）</strong></p>
 <p>基本格式：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>[body]
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>[footer]
 </span></span></code></pre></div><p>示例：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>feat(user): 新增用户注册验证码功能
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>feat(user): 新增用户注册验证码功能
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>- 集成短信验证码接口
 </span></span><span style="display:flex;"><span>- 增加验证码有效期校验

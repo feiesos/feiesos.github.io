@@ -267,14 +267,14 @@ Hutool是一个小而全的国产开源Java工具类库，通过静态方法封�
 <ul>
 <li>Maven
 在项目的pom.xml的dependencies中加入以下内容：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;dependency&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;dependency&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;groupId&gt;</span>cn.hutool<span style="color:#f92672">&lt;/groupId&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;artifactId&gt;</span>hutool-all<span style="color:#f92672">&lt;/artifactId&gt;</span>
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;version&gt;</span>5.8.16<span style="color:#f92672">&lt;/version&gt;</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/dependency&gt;</span>
 </span></span></code></pre></div></li>
 <li>Gradle
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-properties" data-lang="properties"><span style="display:flex;"><span><span style="color:#a6e22e">implementation</span> <span style="color:#e6db74">&#39;cn.hutool:hutool-all:5.8.16&#39;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-properties" data-lang="properties"><span style="display:flex;"><span><span style="color:#a6e22e">implementation</span> <span style="color:#e6db74">&#39;cn.hutool:hutool-all:5.8.16&#39;</span>
 </span></span></code></pre></div></li>
 </ul>
 <h3 id="具体使用">具体使用</h3>
@@ -390,7 +390,7 @@ Hutool是一个小而全的国产开源Java工具类库，通过静态方法封�
 <li>若表使用逻辑删除（如is_deleted字段，0 = 未删，1 = 已删），<strong>唯一索引必须包含删除标记</strong>，形成联合唯一索引，避免 “已删除记录阻塞新记录插入”</li>
 <li>示例：用户表phone字段需唯一且支持逻辑删除，应创建：
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">UNIQUE</span> <span style="color:#66d9ef">INDEX</span> uniq_phone_deleted <span style="color:#66d9ef">ON</span> <span style="color:#66d9ef">user</span> (phone, is_deleted);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">UNIQUE</span> <span style="color:#66d9ef">INDEX</span> uniq_phone_deleted <span style="color:#66d9ef">ON</span> <span style="color:#66d9ef">user</span> (phone, is_deleted);
 </span></span></code></pre></div></blockquote>
 <ul>
 <li>原理：已删除记录（is_deleted=1）与新记录（is_deleted=0）的索引值不同（(phone,1) vs (phone,0)），允许插入同手机号的新记录，同时保证未删除记录的唯一性</li>
@@ -411,7 +411,7 @@ Hutool是一个小而全的国产开源Java工具类库，通过静态方法封�
 <li>通过SELECT COUNT(DISTINCT LEFT(字段名, N))/COUNT(*) FROM 表名计算前缀选择性，N 取 “选择性接近 1 且长度最小” 的值（通常 20-50 字符）</li>
 <li>示例：对title字段建前缀索引：
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>   <span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> idx_title_prefix <span style="color:#66d9ef">ON</span> article (title(<span style="color:#ae81ff">30</span>)); <span style="color:#75715e">-- 取前30字符
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>   <span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> idx_title_prefix <span style="color:#66d9ef">ON</span> article (title(<span style="color:#ae81ff">30</span>)); <span style="color:#75715e">-- 取前30字符
 </span></span></span></code></pre></div></blockquote>
 </li>
 </ul>
@@ -491,7 +491,7 @@ Hutool是一个小而全的国产开源Java工具类库，通过静态方法封�
 <li><strong>索引重建</strong>：当索引碎片率 &gt; 30%（SHOW TABLE STATUS LIKE &lsquo;表名&rsquo;查看Data_free），执行：</li>
 </ul>
 <blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#960050;background-color:#1e0010">表名</span> <span style="color:#66d9ef">FORCE</span> <span style="color:#66d9ef">INDEX</span> (<span style="color:#960050;background-color:#1e0010">索引名</span>); <span style="color:#75715e">-- 重建指定索引
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">ALTER</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#960050;background-color:#1e0010">表名</span> <span style="color:#66d9ef">FORCE</span> <span style="color:#66d9ef">INDEX</span> (<span style="color:#960050;background-color:#1e0010">索引名</span>); <span style="color:#75715e">-- 重建指定索引
 </span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- 或重建全表索引（适用于MyISAM，InnoDB建议用OPTIMIZE TABLE）
 </span></span></span><span style="display:flex;"><span>OPTIMIZE <span style="color:#66d9ef">TABLE</span> <span style="color:#960050;background-color:#1e0010">表名</span>;
 </span></span></code></pre></div></blockquote>
@@ -620,7 +620,7 @@ order</p>
 </ol>
 <ul>
 <li>所有SQL关键字（如SELECT、INSERT、UPDATE、WHERE）和内置函数（如COUNT、DATE_FORMAT）必须大写，提升可读性
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> id, username <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">WHERE</span> status <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">-- 错误
@@ -636,7 +636,7 @@ order</p>
 <ul>
 <li>SELECT子句：每个字段单独换行，逗号置于行尾</li>
 <li>FROM、JOIN、WHERE、GROUP BY、ORDER BY 等子句单独换行，且缩进4个空格
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span>
 </span></span><span style="display:flex;"><span>    u.id,
 </span></span><span style="display:flex;"><span>    u.username,
@@ -658,7 +658,7 @@ order</p>
 </ul>
 </li>
 <li>子查询需用括号包裹，并在括号内缩进（与外层保持一致）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span>
 </span></span><span style="display:flex;"><span>    t.user_id,
 </span></span><span style="display:flex;"><span>    t.order_count
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> (
@@ -681,7 +681,7 @@ order</p>
 <li><strong>表名</strong>/<strong>字段名</strong>：使用小写字母，下划线分隔（如user_info、order_no），禁止使用驼峰命名（如userInfo）</li>
 <li><strong>别名</strong>：简洁明了，表别名用<strong>1-2个小写字母</strong>（如u代表user，o代表order），列别名用有意义的名称（如order_count而非c）</li>
 <li><strong>关键字冲突处理</strong>：若<strong>表名</strong>/<strong>字段名</strong>与SQL关键字冲突（如order、user），必须用反引号<code>`</code>包裹：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span> <span style="color:#66d9ef">WHERE</span> <span style="color:#f92672">`</span>status<span style="color:#f92672">`</span> <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">-- 错误（未处理关键字冲突）
@@ -694,7 +694,7 @@ order</p>
 </ol>
 <ul>
 <li>禁止使用<code>SELECT *</code>，必须明确指定所需字段（避免返回冗余数据，减少 IO 开销，且防止表结构变更导致的异常）
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> id, username <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">-- 错误
@@ -707,7 +707,7 @@ order</p>
 </ol>
 <ul>
 <li>优先使用<code>=</code>、<code>IN</code>、<code>BETWEEN</code> 等高效条件，减少<code>OR</code>、<code>NOT IN</code>的使用（可能导致全表扫描）
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> status <span style="color:#66d9ef">IN</span> (<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">2</span>)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> create_time <span style="color:#66d9ef">BETWEEN</span> <span style="color:#e6db74">&#39;2025-01-01&#39;</span> <span style="color:#66d9ef">AND</span> <span style="color:#e6db74">&#39;2025-12-31&#39;</span>
 </span></span><span style="display:flex;"><span>
@@ -716,7 +716,7 @@ order</p>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> create_time <span style="color:#f92672">&gt;=</span> <span style="color:#e6db74">&#39;2025-01-01&#39;</span> <span style="color:#66d9ef">AND</span> create_time <span style="color:#f92672">&lt;=</span> <span style="color:#e6db74">&#39;2025-12-31&#39;</span>
 </span></span></code></pre></div></li>
 <li>逻辑删除表必须包含删除标记条件（如is_deleted = 0），避免查询到已删除数据：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> id <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">WHERE</span> is_deleted <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">AND</span> status <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">-- 错误（未过滤已删除数据）
@@ -729,7 +729,7 @@ order</p>
 <ul>
 <li>明确指定JOIN类型（INNER JOIN、LEFT JOIN等），禁止省略（如用JOIN代替INNER JOIN可能导致歧义）</li>
 <li>LEFT JOIN时，右表的过滤条件需放在<code>ON</code>后，左表的过滤条件放在<code>WHERE</code>后：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确（右表过滤放 ON，左表过滤放 WHERE）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确（右表过滤放 ON，左表过滤放 WHERE）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> u.id, o.order_no
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span> u
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">LEFT</span> <span style="color:#66d9ef">JOIN</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span> o 
@@ -750,7 +750,7 @@ order</p>
 </ol>
 <ul>
 <li>GROUP BY必须包含所有非聚合字段（与 SELECT 子句中的非聚合字段一致），避免隐式分组导致的结果不可控
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> user_id, status, <span style="color:#66d9ef">COUNT</span>(<span style="color:#f92672">*</span>) 
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span> 
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> user_id, status;
@@ -769,7 +769,7 @@ order</p>
 <ul>
 <li>子查询结果集较大时，建议用LIMIT 限制行数，或转为 JOIN 操作（子查询可能导致临时表创建）</li>
 <li>分页查询必须使用LIMIT，且优先通过索引字段分页（如<code>WHERE id &gt; 100 LIMIT 20</code>优于<code>LIMIT 100, 20</code>，避免全表扫描）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（基于索引字段分页，高效）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（基于索引字段分页，高效）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> id, username <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> is_deleted <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">AND</span> id <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">100</span> 
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">LIMIT</span> <span style="color:#ae81ff">20</span>;
@@ -786,7 +786,7 @@ order</p>
 </ol>
 <ul>
 <li>必须指定插入的字段名（避免表结构变更导致的字段顺序问题）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">INSERT</span> <span style="color:#66d9ef">INTO</span> <span style="color:#66d9ef">user</span> (username, phone, create_time)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">VALUES</span> (<span style="color:#e6db74">&#39;test&#39;</span>, <span style="color:#e6db74">&#39;13800138000&#39;</span>, NOW());
 </span></span><span style="display:flex;"><span>
@@ -794,7 +794,7 @@ order</p>
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">INSERT</span> <span style="color:#66d9ef">INTO</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">VALUES</span> (<span style="color:#66d9ef">null</span>, <span style="color:#e6db74">&#39;test&#39;</span>, <span style="color:#e6db74">&#39;13800138000&#39;</span>, NOW());
 </span></span></code></pre></div></li>
 <li>批量插入时，优先使用多值插入（减少SQL执行次数）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（一次插入多条）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（一次插入多条）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">INSERT</span> <span style="color:#66d9ef">INTO</span> <span style="color:#66d9ef">user</span> (username, phone)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">VALUES</span>
 </span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#39;user1&#39;</span>, <span style="color:#e6db74">&#39;13800138001&#39;</span>),
@@ -811,7 +811,7 @@ order</p>
 </ol>
 <ul>
 <li>必须包含 WHERE 条件（除非明确要操作全表），禁止无条件更新/删除（避免误操作导致全表数据变更）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确（有明确条件）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 正确（有明确条件）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">SET</span> status <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">WHERE</span> id <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">DELETE</span> <span style="color:#66d9ef">FROM</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span> <span style="color:#66d9ef">WHERE</span> is_deleted <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span> <span style="color:#66d9ef">AND</span> create_time <span style="color:#f92672">&lt;</span> <span style="color:#e6db74">&#39;2024-01-01&#39;</span>;
 </span></span><span style="display:flex;"><span>
@@ -820,14 +820,14 @@ order</p>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">DELETE</span> <span style="color:#66d9ef">FROM</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span>;
 </span></span></code></pre></div></li>
 <li>逻辑删除优先于物理删除：通过UPDATE设置is_deleted = 1替代DELETE，保留数据用于追溯：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（逻辑删除）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 推荐（逻辑删除）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">SET</span> is_deleted <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>, delete_time <span style="color:#f92672">=</span> NOW() <span style="color:#66d9ef">WHERE</span> id <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e">-- 不推荐（物理删除，数据无法恢复）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">DELETE</span> <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">WHERE</span> id <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
 </span></span></code></pre></div></li>
 <li>大表<strong>更新</strong>/<strong>删除</strong>时，需加限制条件分批次操作（如每次处理 1000 条），避免长时间锁表：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 分批次更新（每次 1000 条）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 分批次更新（每次 1000 条）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> <span style="color:#66d9ef">user</span>
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">SET</span> status <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span> 
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> is_deleted <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">AND</span> create_time <span style="color:#f92672">&lt;</span> <span style="color:#e6db74">&#39;2024-01-01&#39;</span>
@@ -840,7 +840,7 @@ order</p>
 </ol>
 <ul>
 <li>避免在 WHERE 条件中对索引字段做<strong>函数</strong>/<strong>表达式</strong>操作（导致索引失效）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 错误（函数操作导致索引失效）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 错误（函数操作导致索引失效）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#66d9ef">user</span> <span style="color:#66d9ef">WHERE</span> SUBSTR(phone, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">3</span>) <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;138&#39;</span>;
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> <span style="color:#f92672">`</span><span style="color:#66d9ef">order</span><span style="color:#f92672">`</span> <span style="color:#66d9ef">WHERE</span> DATE(create_time) <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;2025-11-19&#39;</span>;
 </span></span><span style="display:flex;"><span>
@@ -862,7 +862,7 @@ order</p>
 <h3 id="注释规范">注释规范</h3>
 <ul>
 <li>复杂SQL需添加注释，说明业务目的、逻辑要点（单行注释要用<code>--</code>，多行注释用<code>/**/</code>）：
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 统计近30天各用户的有效订单数（排除测试订单和已删除订单）
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 统计近30天各用户的有效订单数（排除测试订单和已删除订单）
 </span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span>
 </span></span><span style="display:flex;"><span>    user_id,
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">COUNT</span>(<span style="color:#f92672">*</span>) <span style="color:#66d9ef">AS</span> valid_order_count
@@ -1058,7 +1058,7 @@ order</p>
 <li><strong>联合索引</strong>：多字段查询场景创建联合索引，遵循最左前缀原则，命名格式idx_字段1_字段2（如idx_user_id_create_time）</li>
 </ol>
 <h3 id="表结构示范符合规范">表结构示范（符合规范）</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#f92672">`</span>user_info<span style="color:#f92672">`</span> (
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> <span style="color:#f92672">`</span>user_info<span style="color:#f92672">`</span> (
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">`</span>id<span style="color:#f92672">`</span> BIGINT <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span> AUTO_INCREMENT <span style="color:#66d9ef">COMMENT</span> <span style="color:#e6db74">&#39;主键&#39;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">`</span>user_name<span style="color:#f92672">`</span> VARCHAR(<span style="color:#ae81ff">64</span>) <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span> <span style="color:#66d9ef">DEFAULT</span> <span style="color:#e6db74">&#39;&#39;</span> <span style="color:#66d9ef">COMMENT</span> <span style="color:#e6db74">&#39;用户名&#39;</span>,
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">`</span>phone<span style="color:#f92672">`</span> VARCHAR(<span style="color:#ae81ff">20</span>) <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span> <span style="color:#66d9ef">DEFAULT</span> <span style="color:#e6db74">&#39;&#39;</span> <span style="color:#66d9ef">COMMENT</span> <span style="color:#e6db74">&#39;手机号&#39;</span>,
