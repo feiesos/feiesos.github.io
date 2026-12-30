@@ -35,6 +35,16 @@
     color: $--primary-text-color;
    }
 
+  ::selection {
+    background: $--primary-text-color;
+    color: $--bg-color;
+  }
+
+  ::-moz-selection {
+    background: $--primary-text-color;
+    color: $--bg-color;
+  }
+
   table, th, td {
     border: thin solid $--primary-text-color;
   }
