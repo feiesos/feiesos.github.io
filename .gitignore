@@ -1,1 +1,23 @@
+# Hugo build output and caches
+/public/
+/resources/_gen/
 .hugo_build.lock
+
+# Local environment / secrets
+.env
+.env.*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependencies (if tooling is added later)
+node_modules/
